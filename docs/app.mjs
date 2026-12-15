@@ -9,7 +9,7 @@ try { state = restoreState(JSON.parse(sessionStorage.getItem(storageKey))); } ca
 const requestedRole = new URLSearchParams(location.search).get('role');
 let role = Object.hasOwn(roles, requestedRole) ? requestedRole : 'learner';
 function save() {
-  try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch { storageWorks = false; }
+  try { sessionStorage.setItem(storageKey, JSON.stringify(state)); storageWorks = true; } catch { storageWorks = false; }
   $('#storage-notice').hidden = storageWorks;
 }
 function announce(message, error = false) {

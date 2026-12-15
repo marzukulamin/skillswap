@@ -130,6 +130,7 @@ try {
   await evaluate("sessionStorage.setItem('skillswap-public-demo-v1','invalid JSON')");
   await page('Page.reload'); await ready();
   assert.equal(await evaluate("document.querySelector('progress').value"), 0);
+  assert.equal(await evaluate("document.querySelector('#storage-notice').hidden"), true);
   assert.deepEqual(errors, [], 'Browser exceptions or failed network requests');
   console.log(`PASS: ${site} — search, booking validation, all roles, review escaping, badges, refresh persistence, reset, state recovery, and responsive widths 320–1440px. No browser exceptions or failed HTTP requests.`);
   await browser('Browser.close');
