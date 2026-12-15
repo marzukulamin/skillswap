@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore SkillSwap, a student skill exchange project. Try booking a session, mentoring, reviews, and badges in an interactive portfolio demo.">
+  <meta name="theme-color" content="#4f3ac7">
+  <meta property="og:title" content="SkillSwap — Learn together. Grow together.">
+  <meta property="og:description" content="An interactive portfolio project. Explore the learner, mentor, and administrator experience without signing up.">
+  <meta property="og:type" content="website">
+  <title>SkillSwap — Interactive portfolio demo</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container navigation" aria-label="Main navigation">
+      <a class="brand" href="./" aria-label="SkillSwap home"><span class="brand-icon" aria-hidden="true">S</span>SkillSwap<span class="demo-label">Portfolio demo</span></a>
+      <div class="nav-links"><a href="#explore">Explore skills</a><a href="#project">About the project</a><a class="button small" href="#demo">Try the demo</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Student-powered learning</p>
+          <h1>Your next skill<br>is already <em>nearby.</em></h1>
+          <p class="hero-copy">Teach what you know. Learn what you love. A little shared knowledge can open a whole new world.</p>
+          <div class="button-row"><a class="button accent" href="#demo">Try the interactive demo</a><a class="button outline-light" href="#explore">Find a skill</a></div>
+          <p class="hero-note">No account needed. Your demo is yours to explore.</p>
+        </div>
+        <div class="hero-visual" aria-label="Example skill exchange: web development and design">
+          <div class="floating-note">Good things happen when we share.</div>
+          <article class="exchange-card first"><div class="avatar lilac">AM</div><div><span class="card-overline">I can teach</span><h2>Web development</h2><p>HTML · CSS · JavaScript</p></div><span class="mini-tag">Technology</span></article>
+          <div class="exchange-symbol" aria-hidden="true">⇄</div>
+          <article class="exchange-card second"><div class="avatar amber">SK</div><div><span class="card-overline">I'd love to learn</span><h2>Graphic design</h2><p>Color · Typography · Layout</p></div><span class="mini-tag">Creative</span></article>
+          <div class="visual-caption"><span aria-hidden="true">✦</span> A campus full of possibilities.</div>
+        </div>
+      </div>
+    </section>
+    <div class="feature-strip"><div class="container"><span>Discover a new skill</span><span>Find your learning partner</span><span>Build something together</span></div></div>
+    <section id="explore" class="container section">
+      <div class="section-heading"><div><p class="eyebrow purple">A little curiosity goes a long way</p><h2>What will you learn next?</h2></div><p>Explore sample skills, then try a booking.</p></div>
+      <form id="search-form" class="filters" role="search">
+        <div class="field search-field"><label for="skill-search">Search sample skills</label><input id="skill-search" name="search" type="search" placeholder="Try web development, guitar, design…"></div>
+        <div class="field"><label for="skill-category">Category</label><select id="skill-category" name="category"><option value="">All categories</option><option>Technology</option><option>Creative</option><option>Languages</option><option>Academic</option></select></div>
+      </form>
+      <p id="search-count" class="muted" role="status"></p>
+      <div id="skill-grid" class="skill-grid"></div>
+    </section>
+    <section id="demo" class="demo-section section">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow purple">Take it for a spin</p><h2>One exchange. Every perspective.</h2><p>Follow a request from the learner to the mentor, then see the result as an administrator.</p></div><button class="button secondary small" id="reset-demo" type="button">Restart demo</button></div>
+        <p class="sandbox-note">Sample data only. Your changes stay in this browser tab and never affect real users. No sign-up or payment is required.</p>
+        <noscript><p class="notice error">Enable JavaScript to use the interactive demo. You can still read about the project and <a href="https://github.com/marzukulamin/skillswap">browse its source code</a>.</p></noscript>
+        <p id="storage-notice" class="notice" hidden>Browser storage is unavailable. The demo still works, but refreshing will restart it.</p>
+        <div id="message" class="notice" role="status" aria-live="polite" hidden></div>
+        <div class="role-tabs" role="group" aria-label="Choose a demo role">
+          <button type="button" data-role="learner" aria-pressed="true">Learner</button><button type="button" data-role="mentor" aria-pressed="false">Mentor</button><button type="button" data-role="admin" aria-pressed="false">Administrator</button>
+        </div>
+        <div class="demo-grid"><aside id="guide" class="panel guide" aria-label="Workflow guide"></aside><section id="dashboard" class="panel dashboard" aria-label="Demo dashboard" tabindex="-1"></section></div>
+      </div>
+    </section>
+    <section id="project" class="container section project-grid">
+      <div><p class="eyebrow purple">Behind the project</p><h2>A real project.<br>A shared ambition.</h2><p class="project-copy">SkillSwap is a student skill exchange and collaboration application built with PHP and MySQL. It brings skill listings, session requests, reviews, badges, and administration into one workflow.</p><a class="button" href="https://github.com/marzukulamin/skillswap" target="_blank" rel="noopener noreferrer">View the source on GitHub</a></div>
+      <div class="project-details"><div><h3>Built around people</h3><p>Separate learner, mentor, and administrator views keep each task clear.</p></div><div><h3>Made with care</h3><p>The PHP application uses prepared queries, password hashing, CSRF protection, and role and ownership checks.</p></div><div><h3>Explore it freely</h3><p>This public portfolio version runs the sample workflow in your browser. Real registration, accounts, and persistent community data belong to the separately hosted PHP/MySQL application.</p></div><div class="tech-tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>Responsive design</span></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">S</span>SkillSwap</a><p>Learn together. Grow together.</p><a href="https://github.com/marzukulamin/skillswap" target="_blank" rel="noopener noreferrer">Project source</a></div></footer>
+</body>
+</html>

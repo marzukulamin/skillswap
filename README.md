@@ -1,5 +1,9 @@
 # SkillSwap
 
+**[Visit the public portfolio demo](https://marzukulamin.github.io/skillswap/)** — no account required. Explore sample skills and follow a booking through the learner, mentor, review, and administrator badge workflows.
+
+The public site is served from `docs/` using GitHub Pages. Its sample data stays in the visitor's browser tab. Real registration, authentication, and persistent community records use the PHP/MySQL application described below and require PHP/MySQL hosting; GitHub Pages does not run that backend.
+
 SkillSwap is a PHP/MySQL web application for students to exchange skills, request learning sessions, review completed sessions, and earn badges. It follows the supplied master specification and uses exactly these six database tables:
 
 - `USER`
@@ -85,3 +89,11 @@ This is a session-backed product sandbox, separate from authenticated database w
 ## Known schema limitations
 
 The locked schema has no persistent notifications, credit ledger, normalized category table, login history, session duration, or separate online/offline session-mode field. Those features have not been simulated with hidden tables or columns.
+
+## Public demo development
+
+The portfolio site has no build dependencies or external asset requests. Serve `docs/` with a static HTTP server that serves `.mjs` files as JavaScript to preview it. Run `node --test tools/public_demo.test.mjs` to verify booking transitions, permissions, date validation, reviews, browser-state recovery, and skill search.
+
+With Node 22+ and an existing Chrome installation, run `node tools/public_demo.browser.mjs` for a complete browser smoke test, or pass a deployed URL as its first argument to test the public site. Set `CHROME_PATH` if Chrome is installed outside its default Windows location. The test uses a temporary profile under the project's ignored `tmp/` directory, cleans that profile afterward, and saves desktop/mobile verification screenshots there. It does not install packages or download a browser.
+
+Publish the `main` branch's `/docs` directory in GitHub Pages settings; subsequent pushes update the public site automatically.
