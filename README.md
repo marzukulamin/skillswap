@@ -1,8 +1,8 @@
 # SkillSwap
 
-**[Visit the public portfolio demo](https://marzukulamin.github.io/skillswap/)** — no account required. Explore sample skills and follow a booking through the learner, mentor, review, and administrator badge workflows.
+**[Visit the public portfolio demo on Netlify](https://marzukulamin-skillswap.netlify.app/)** — no account required. Explore sample skills and follow a booking through the learner, mentor, review, and administrator badge workflows. A [GitHub Pages mirror](https://marzukulamin.github.io/skillswap/) is also available.
 
-The public site is served from `docs/` using GitHub Pages. Its sample data stays in the visitor's browser tab. Real registration, authentication, and persistent community records use the PHP/MySQL application described below and require PHP/MySQL hosting; GitHub Pages does not run that backend.
+The public site is served from `docs/` using Netlify and GitHub Pages. Its sample data stays in the visitor's browser tab. Real registration, authentication, and persistent community records use the PHP/MySQL application described below and require PHP/MySQL hosting; these static deployments do not run that backend.
 
 SkillSwap is a PHP/MySQL web application for students to exchange skills, request learning sessions, review completed sessions, and earn badges. It follows the supplied master specification and uses exactly these six database tables:
 
@@ -96,4 +96,6 @@ The portfolio site has no build dependencies or external asset requests. Serve `
 
 With Node 22+ and an existing Chrome installation, run `node tools/public_demo.browser.mjs` for a complete browser smoke test, or pass a deployed URL as its first argument to test the public site. Set `CHROME_PATH` if Chrome is installed outside its default Windows location. The test uses a temporary profile under the project's ignored `tmp/` directory, cleans that profile afterward, and saves desktop/mobile verification screenshots there. It does not install packages or download a browser.
 
-Publish the `main` branch's `/docs` directory in GitHub Pages settings; subsequent pushes update the public site automatically.
+`netlify.toml` configures `docs/` as the Netlify publish directory. With an existing authenticated Netlify CLI, publish updates using `netlify deploy --prod --dir docs --no-build --site marzukulamin-skillswap`. Only the public demo is uploaded. The current Netlify deployment is a CLI deployment; future GitHub pushes do not automatically update Netlify unless Git integration is enabled separately.
+
+The GitHub Pages mirror uses the `main` branch's `/docs` directory; subsequent pushes update that mirror automatically.

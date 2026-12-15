@@ -5,6 +5,7 @@
 /.vscode/
 /tmp/
 /.codex-remote-attachments/
+/.netlify/
 /SkillSwap_User_Credentials.docx
 .env
 .env.*
